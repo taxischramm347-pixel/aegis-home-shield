@@ -1,0 +1,19 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.76.2"
+  },
+  "ReportID": "01a232ba-c90d-7186-95a6-6c593c1bf720",
+  "CreatedAt": "2026-12-01T17:50:31.693103469Z",
+  "ArtifactID": "sha256:ce75a546098017571dfb8603d9fcc84b7ebfcdde51fa12cb3bc1505915fa9094",
+  "ArtifactName": "/work",
+  "ArtifactType": "repository",
+  "Metadata": {
+    "RepoURL": "https://github.com/taxischramm347-pixel/aegis-home-shield.git",
+    "Branch": "main",
+    "Commit": "0d649ded06cc0e55feb54c87eb49387b6d426089",
+    "CommitMsg": "AEGIS Home Shield v7.1 - Personal AI \u0026 MCP Privacy Firewall (12/12 Self-Test Verified)",
+    "Author": "taxischramm347-pixel \u003ctaxischramm347@gmail.com\u003e",
+    "Committer": "taxischramm347-pixel \u003ctaxischramm347@gmail.com\u003e"
+  }
+}

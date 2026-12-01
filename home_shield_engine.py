@@ -220,7 +220,7 @@ def check_safe_workspace_jail(arguments: Any, safe_workspace: str, enforce_jail:
             kl = key.lower()
             looks_abs = (
                 bool(re.match(r"^[A-Za-z]:[\\/]", raw))
-                or raw.startswith(("\\\\", "~/", "~\\", "/Users/", "/home/", "/etc/", "/var/", "/tmp/"))
+                or raw.startswith(("/", "\\\\", "~/", "~\\"))
             )
             if kl in FILE_PATH_KEYS or looks_abs:
                 if ".." in raw.replace("\\", "/").split("/"):
@@ -410,7 +410,11 @@ class HomeCircuitBreaker:
                     "allowed": False,
                     "http_code": 200,
                     "rpc_code": -32011,
-                    "plain_reason": f"Stopped runaway AI loop: '{tool_name}' repeated {sess['repeat']}x in a row.",
+                    "plain_reason": (
+                        f"Stopped runaway AI loop: '{tool_name}' repeated {sess['repeat']}x in a row."
+                        if sess["repeat"] >= self.max_repeat_same_call
+                        else f"Stopped runaway AI session: exceeded {self.max_steps_per_session} calls in one session."
+                    ),
                     "approval_id": None,
                 }
 

@@ -1,0 +1,414 @@
+{
+  "errors": [],
+  "generated_at": "2026-12-01T17:50:43Z",
+  "metrics": {
+    "/work/home_desktop_app.py": {
+      "CONFIDENCE.HIGH": 7,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 7,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 501,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "/work/home_proxy.py": {
+      "CONFIDENCE.HIGH": 5,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 5,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 528,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "/work/home_shield_engine.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 1,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 1,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 366,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "_totals": {
+      "CONFIDENCE.HIGH": 12,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 1,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 13,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 1395,
+      "nosec": 0,
+      "skipped_tests": 0
+    }
+  },
+  "results": [
+    {
+      "code": "11 import os\n12 import subprocess\n13 import sys\n",
+      "col_offset": 0,
+      "end_col_offset": 17,
+      "filename": "/work/home_desktop_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Consider possible security implications associated with the subprocess module.",
+      "line_number": 12,
+      "line_range": [
+        12
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess",
+      "test_id": "B404",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "111             style.theme_use(\"clam\")\n112         except Exception:\n113             pass\n114         style.configure(\"TNotebook\", background=BG_PANEL, borderwidth=0)\n",
+      "col_offset": 8,
+      "end_col_offset": 16,
+      "filename": "/work/home_desktop_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Try, Except, Pass detected.",
+      "line_number": 112,
+      "line_range": [
+        112,
+        113
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html",
+      "test_id": "B110",
+      "test_name": "try_except_pass"
+    },
+    {
+      "code": "281             _http_post(f\"http://{host}:{port}/_home/settings\", payload, timeout=1.5)\n282         except Exception:\n283             pass\n284         self.refresh_all()\n",
+      "col_offset": 8,
+      "end_col_offset": 16,
+      "filename": "/work/home_desktop_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Try, Except, Pass detected.",
+      "line_number": 282,
+      "line_range": [
+        282,
+        283
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html",
+      "test_id": "B110",
+      "test_name": "try_except_pass"
+    },
+    {
+      "code": "312             try:\n313                 proc = subprocess.run(\n314                     [_py_exe(windowless=False), os.path.join(HERE, \"test_home_shield.py\")],\n315                     cwd=HERE, capture_output=True, text=True, timeout=30, creationflags=_CREATE_NO_WINDOW,\n316                 )\n317                 out = (proc.stdout or \"\") + (\"\\n\" + proc.stderr if proc.stderr else \"\")\n",
+      "col_offset": 23,
+      "end_col_offset": 17,
+      "filename": "/work/home_desktop_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "subprocess call - check for execution of untrusted input.",
+      "line_number": 313,
+      "line_range": [
+        313,
+        314,
+        315,
+        316
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
+      "test_id": "B603",
+      "test_name": "subprocess_without_shell_equals_true"
+    },
+    {
+      "code": "408         if self._proc is None or self._proc.poll() is not None:\n409             self._proc = subprocess.Popen(\n410                 [_py_exe(windowless=True), os.path.join(HERE, \"home_proxy.py\")],\n411                 cwd=HERE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=_CREATE_NO_WINDOW,\n412             )\n413         self.root.after(600, self.refresh_all)\n",
+      "col_offset": 25,
+      "end_col_offset": 13,
+      "filename": "/work/home_desktop_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "subprocess call - check for execution of untrusted input.",
+      "line_number": 409,
+      "line_range": [
+        409,
+        410,
+        411,
+        412
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
+      "test_id": "B603",
+      "test_name": "subprocess_without_shell_equals_true"
+    },
+    {
+      "code": "422                     self._proc.kill()\n423                 except Exception:\n424                     pass\n425         self._proc = None\n",
+      "col_offset": 16,
+      "end_col_offset": 24,
+      "filename": "/work/home_desktop_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Try, Except, Pass detected.",
+      "line_number": 423,
+      "line_range": [
+        423,
+        424
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html",
+      "test_id": "B110",
+      "test_name": "try_except_pass"
+    },
+    {
+      "code": "550             self._set_text(self.txt_log, \"\\n\".join(al))\n551         except Exception:\n552             pass\n553 \n",
+      "col_offset": 8,
+      "end_col_offset": 16,
+      "filename": "/work/home_desktop_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Try, Except, Pass detected.",
+      "line_number": 551,
+      "line_range": [
+        551,
+        552
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html",
+      "test_id": "B110",
+      "test_name": "try_except_pass"
+    },
+    {
+      "code": "62                 cfg.update(json.load(fh))\n63         except Exception:\n64             pass\n65     else:\n",
+      "col_offset": 8,
+      "end_col_offset": 16,
+      "filename": "/work/home_proxy.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Try, Except, Pass detected.",
+      "line_number": 63,
+      "line_range": [
+        63,
+        64
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html",
+      "test_id": "B110",
+      "test_name": "try_except_pass"
+    },
+    {
+      "code": "84             shutil.move(audit_path, dst)\n85         except Exception:\n86             pass\n87     with open(audit_path, \"w\", encoding=\"utf-8\"):\n",
+      "col_offset": 8,
+      "end_col_offset": 16,
+      "filename": "/work/home_proxy.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Try, Except, Pass detected.",
+      "line_number": 85,
+      "line_range": [
+        85,
+        86
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html",
+      "test_id": "B110",
+      "test_name": "try_except_pass"
+    },
+    {
+      "code": "236                     self._audit_fh.close()\n237                 except Exception:\n238                     pass\n239                 self._audit_fh = None\n",
+      "col_offset": 16,
+      "end_col_offset": 24,
+      "filename": "/work/home_proxy.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Try, Except, Pass detected.",
+      "line_number": 237,
+      "line_range": [
+        237,
+        238
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html",
+      "test_id": "B110",
+      "test_name": "try_except_pass"
+    },
+    {
+      "code": "428                         arguments = params.get(\"arguments\")\n429             except Exception:\n430                 pass\n431 \n",
+      "col_offset": 12,
+      "end_col_offset": 20,
+      "filename": "/work/home_proxy.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Try, Except, Pass detected.",
+      "line_number": 429,
+      "line_range": [
+        429,
+        430
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html",
+      "test_id": "B110",
+      "test_name": "try_except_pass"
+    },
+    {
+      "code": "550                                 extra_hdrs[\"X-AEGIS-Egress-Redacted\"] = \",\".join(egr_hits)\n551                 except Exception:\n552                     pass\n553 \n",
+      "col_offset": 16,
+      "end_col_offset": 24,
+      "filename": "/work/home_proxy.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Try, Except, Pass detected.",
+      "line_number": 551,
+      "line_range": [
+        551,
+        552
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html",
+      "test_id": "B110",
+      "test_name": "try_except_pass"
+    },
+    {
+      "code": "342 \n343     def evaluate(\n344         self,\n345         session_id: str,\n346         method: str,\n347         tool_name: str,\n348         arguments: Any,\n349         approval_token: str = \"\",\n350     ) -> dict[str, Any]:\n351         with self._lock:\n352             self.metrics[\"total_evaluated\"] += 1\n353 \n354             if self.pause_all_ai:\n355                 self.metrics[\"paused_blocks\"] += 1\n356                 return {\n357                     \"allowed\": False,\n358                     \"http_code\": 503,\n359                     \"rpc_code\": -32099,\n360                     \"plain_reason\": \"PAUSE ALL AI is ON - all assistant actions are frozen until you unpause.\",\n361                     \"approval_id\": None,\n362                 }\n363 \n364             if method != \"tools/call\":\n365                 self.metrics[\"allowed\"] += 1\n366                 return {\"allowed\": True, \"http_code\": 200, \"rpc_code\": 0, \"plain_reason\": \"Allowed\", \"approval_id\": None}\n367 \n368             sig = self._call_sig(session_id, tool_name, arguments)\n369 \n370             if approval_token:\n371                 tok_rec = self._issued_tokens.get(approval_token)\n372                 if tok_rec and not tok_rec[\"used\"] and tok_rec[\"sig\"] == sig:\n373                     tok_rec[\"used\"] = True\n374                     self.metrics[\"human_approved\"] += 1\n375                     self.metrics[\"allowed\"] += 1\n376                     return {\"allowed\": True, \"http_code\": 200, \"rpc_code\": 0, \"plain_reason\": \"Allowed via 1-time human approval\", \"approval_id\": None}\n377 \n378             is_hi, hi_reason = self._classify_high_impact(tool_name, arguments)\n379             if is_hi and self.require_approval_for_high_impact:\n380                 self.metrics[\"high_impact_held\"] += 1\n381                 aid = f\"HOME-{secrets.token_hex(4).upper()}\"\n382                 self._pending[aid] = {\n383                     \"approval_id\": aid,\n384                     \"session_id\": session_id,\n385                     \"tool_name\": tool_name,\n386                     \"arguments\": arguments,\n387                     \"plain_reason\": hi_reason,\n388                     \"sig\": sig,\n389                     \"ts_utc\": time.strftime(\"%Y-%m-%dT%H:%M:%SZ\", time.gmtime()),\n390                 }\n391                 return {\n392                     \"allowed\": False,\n393                     \"http_code\": 200,\n394                     \"rpc_code\": -32010,\n395                     \"plain_reason\": f\"{hi_reason} (Open Tab 03 to Approve or Deny ticket {aid})\",\n396                     \"approval_id\": aid,\n397                 }\n398 \n399             sess = self._sessions.setdefault(session_id, {\"steps\": 0, \"last_sig\": \"\", \"repeat\": 0})\n400             sess[\"steps\"] += 1\n401             if sess[\"last_sig\"] == sig:\n402                 sess[\"repeat\"] += 1\n403             else:\n404                 sess[\"last_sig\"] = sig\n405                 sess[\"repeat\"] = 1\n406 \n407             if sess[\"repeat\"] >= self.max_repeat_same_call or sess[\"steps\"] > self.max_steps_per_session:\n408                 self.metrics[\"loop_trips\"] += 1\n409                 return {\n410                     \"allowed\": False,\n411                     \"http_code\": 200,\n412                     \"rpc_code\": -32011,\n413                     \"plain_reason\": (\n414                         f\"Stopped runaway AI loop: '{tool_name}' repeated {sess['repeat']}x in a row.\"\n415                         if sess[\"repeat\"] >= self.max_repeat_same_call\n416                         else f\"Stopped runaway AI session: exceeded {self.max_steps_per_session} calls in one session.\"\n417                     ),\n418                     \"approval_id\": None,\n419                 }\n420 \n421             self.metrics[\"allowed\"] += 1\n422             return {\"allowed\": True, \"http_code\": 200, \"rpc_code\": 0, \"plain_reason\": \"Allowed\", \"approval_id\": None}\n423 \n",
+      "col_offset": 4,
+      "end_col_offset": 117,
+      "filename": "/work/home_shield_engine.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: ''",
+      "line_number": 343,
+      "line_range": [
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        350,
+        351,
+        352,
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359,
+        360,
+        361,
+        362,
+        363,
+        364,
+        365,
+        366,
+        367,
+        368,
+        369,
+        370,
+        371,
+        372,
+        373,
+        374,
+        375,
+        376,
+        377,
+        378,
+        379,
+        380,
+        381,
+        382,
+        383,
+        384,
+        385,
+        386,
+        387,
+        388,
+        389,
+        390,
+        391,
+        392,
+        393,
+        394,
+        395,
+        396,
+        397,
+        398,
+        399,
+        400,
+        401,
+        402,
+        403,
+        404,
+        405,
+        406,
+        407,
+        408,
+        409,
+        410,
+        411,
+        412,
+        413,
+        414,
+        415,
+        416,
+        417,
+        418,
+        419,
+        420,
+        421,
+        422
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b107_hardcoded_password_default.html",
+      "test_id": "B107",
+      "test_name": "hardcoded_password_default"
+    }
+  ]
+}

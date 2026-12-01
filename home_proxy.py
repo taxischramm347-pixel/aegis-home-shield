@@ -7,6 +7,7 @@ Malt Studio (CAGE: 25FA1) | 100% Pure Python Stdlib | Zero External Dependencies
 from __future__ import annotations
 
 import argparse
+import http.client
 import http.server
 import json
 import os
@@ -15,8 +16,7 @@ import socketserver
 import sys
 import threading
 import time
-import urllib.error
-import urllib.request
+import urllib.parse
 from typing import Any
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -131,7 +131,13 @@ def _sanitize_egress_obj(obj: Any) -> tuple[Any, list[str]]:
 
 
 def _forward(url: str, method: str, body: bytes | None, headers: dict[str, str]) -> tuple[int, bytes, str, dict[str, str]]:
-    req = urllib.request.Request(url, data=body, method=method)
+    parsed = urllib.parse.urlparse(url)
+    scheme = (parsed.scheme or "").lower()
+    if scheme not in ("http", "https") or not parsed.hostname:
+        raise ValueError(f"Unsupported upstream URL scheme: {scheme!r}")
+    port = parsed.port or (443 if scheme == "https" else 80)
+    target_path = (parsed.path or "/") + (("?" + parsed.query) if parsed.query else "")
+    fwd_hdrs: dict[str, str] = {}
     has_accept = False
     for k, v in headers.items():
         lk = k.lower()
@@ -140,28 +146,25 @@ def _forward(url: str, method: str, body: bytes | None, headers: dict[str, str])
                 has_accept = True
                 if "text/event-stream" not in v.lower():
                     v = "application/json, text/event-stream"
-            req.add_header(k, v)
+            fwd_hdrs[k] = v
     if not has_accept:
-        req.add_header("Accept", "application/json, text/event-stream")
+        fwd_hdrs["Accept"] = "application/json, text/event-stream"
 
-    def _pick(hdrs: Any) -> dict[str, str]:
-        out: dict[str, str] = {}
-        if not hdrs:
-            return out
-        for k in ("mcp-session-id", "Mcp-Session-Id", "mcp-protocol-version"):
-            val = hdrs.get(k)
-            if val:
-                out["Mcp-Session-Id" if k.lower() == "mcp-session-id" else k] = val
-        return out
-
+    conn_cls = http.client.HTTPSConnection if scheme == "https" else http.client.HTTPConnection
+    conn = conn_cls(parsed.hostname, port, timeout=8.0)
     try:
-        with urllib.request.urlopen(req, timeout=8.0) as r:
-            ct = r.headers.get("Content-Type", "application/json; charset=utf-8")
-            return r.status, r.read(), ct, _pick(r.headers)
-    except urllib.error.HTTPError as he:
-        ct = he.headers.get("Content-Type", "application/json; charset=utf-8") if he.headers else "application/json; charset=utf-8"
-        return he.code, he.read(), ct, _pick(he.headers)
-
+        conn.request(method, target_path, body=body, headers=fwd_hdrs)
+        r = conn.getresponse()
+        raw = r.read()
+        ct = r.getheader("Content-Type", "application/json; charset=utf-8")
+        out_hdrs: dict[str, str] = {}
+        for k in ("mcp-session-id", "Mcp-Session-Id", "mcp-protocol-version"):
+            val = r.getheader(k)
+            if val:
+                out_hdrs["Mcp-Session-Id" if k.lower() == "mcp-session-id" else k] = val
+        return r.status, raw, ct, out_hdrs
+    finally:
+        conn.close()
 
 class HomeGatewayState:
     def __init__(self, cfg: dict[str, Any], cfg_path: str, breaker: _eng.HomeCircuitBreaker) -> None:

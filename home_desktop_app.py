@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """
 AEGIS Home Shield v7.1 // Personal AI & MCP Security Console
 Malt Studio (CAGE: 25FA1) | 100% Pure Python Stdlib | Zero External Dependencies
@@ -15,7 +15,6 @@ import threading
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 import urllib.parse
-import urllib.request
 from typing import Any
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -49,11 +48,23 @@ def _py_exe(windowless: bool = True) -> str:
 
 
 def _http_get(url: str, timeout: float = 0.45) -> tuple[bool, Any]:
+    parsed = urllib.parse.urlparse(url)
+    scheme = (parsed.scheme or "").lower()
+    if scheme not in ("http", "https") or not parsed.hostname:
+        return False, None
+    port = parsed.port or (443 if scheme == "https" else 80)
+    path = (parsed.path or "/") + (("?" + parsed.query) if parsed.query else "")
+    conn_cls = http.client.HTTPSConnection if scheme == "https" else http.client.HTTPConnection
+    conn = conn_cls(parsed.hostname, port, timeout=timeout)
     try:
-        with urllib.request.urlopen(url, timeout=timeout) as r:
-            return r.status == 200, json.loads(r.read().decode("utf-8", errors="replace"))
+        conn.request("GET", path)
+        r = conn.getresponse()
+        raw = r.read().decode("utf-8", errors="replace")
+        return r.status == 200, json.loads(raw)
     except Exception:
         return False, None
+    finally:
+        conn.close()
 
 
 def _http_post(url: str, body: dict[str, Any], timeout: float = 4.0) -> tuple[int, Any]:

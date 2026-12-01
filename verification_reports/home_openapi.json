@@ -1,0 +1,41 @@
+﻿{
+  "openapi": "3.0.3",
+  "info": { "title": "AEGIS Home Shield v7.1", "version": "7.1.0" },
+  "servers": [ { "url": "http://host.docker.internal:8788" } ],
+  "paths": {
+    "/health": {
+      "get": { "summary": "Home Shield health", "responses": { "200": { "description": "OK" } } }
+    },
+    "/mcp": {
+      "post": {
+        "summary": "Protected MCP JSON-RPC endpoint",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "jsonrpc": { "type": "string", "example": "2.0" },
+                  "id": { "type": "integer", "example": 1 },
+                  "method": { "type": "string", "example": "tools/call" },
+                  "params": {
+                    "type": "object",
+                    "properties": {
+                      "name": { "type": "string", "example": "read_note" },
+                      "arguments": {
+                        "type": "object",
+                        "properties": { "query": { "type": "string", "example": "grocery list" } }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "JSON-RPC response" } }
+      }
+    }
+  }
+}
