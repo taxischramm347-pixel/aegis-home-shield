@@ -1,0 +1,5 @@
+﻿__pycache__/
+*.pyc
+audit_history/
+home_live_audit.jsonl
+home_config.json
