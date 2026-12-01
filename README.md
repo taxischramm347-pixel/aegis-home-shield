@@ -1,4 +1,4 @@
-﻿# AEGIS Home Shield v7.1 (Personal Edition)
+# AEGIS Home Shield v7.1 (Personal Edition)
 
 [![AEGIS Home Shield Verification](https://github.com/taxischramm347-pixel/aegis-home-shield/actions/workflows/verify.yml/badge.svg)](https://github.com/taxischramm347-pixel/aegis-home-shield/actions/workflows/verify.yml)
 
@@ -42,3 +42,9 @@ Launch the AEGIS Home Shield Desktop Console:
 * Windows System Tray Minimizer with Desktop Toast Alerts
 
 *(Looking for enterprise multi-agent fleet controls, SIEM/OpenTelemetry streaming, or commercial licensing? Reach out to Malt Studio.)*
+
+## Licensing (Dual-Licensed)
+
+AEGIS Home Shield is available under the **GNU Affero General Public License v3.0 (AGPL-3.0)** (see [`LICENSE`](./LICENSE)) ? free for everyday home users, researchers, and open-source projects.
+
+Organizations seeking to use AEGIS in proprietary/closed-source environments without AGPL-3.0 obligations, or looking for the commercial **AEGIS AI Lab & Enterprise** tier, can obtain a commercial license from **Malt Studio** (see [`COMMERCIAL_LICENSE.md`](./COMMERCIAL_LICENSE.md)).
