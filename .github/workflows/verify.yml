@@ -1,0 +1,46 @@
+﻿name: AEGIS Home Shield Verification
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: 12-Probe Safety + Bandit SAST + Trivy Audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Compile check (zero external dependencies)
+        run: python -m py_compile home_shield_engine.py home_proxy.py home_desktop_app.py test_home_shield.py
+
+      - name: Run 12-Probe Home Safety Self-Test
+        run: python test_home_shield.py
+
+      - name: Run PyCQA Bandit SAST (fail on Medium or High)
+        run: |
+          python -m pip install --quiet bandit
+          bandit -ll -r home_shield_engine.py home_proxy.py home_desktop_app.py
+
+      - name: Run Aqua Trivy CVE, Secret & Misconfig Audit
+        run: |
+          docker run --rm -v "${{ github.workspace }}:/work" aquasec/trivy:latest fs \
+            --scanners vuln,secret,misconfig \
+            --severity MEDIUM,HIGH,CRITICAL \
+            --skip-dirs /work/audit_history \
+            --skip-dirs /work/verification_reports \
+            --exit-code 1 \
+            /work
